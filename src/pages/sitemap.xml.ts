@@ -1,13 +1,17 @@
 import type { APIRoute } from 'astro';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import pageLastmod from '../data/page-lastmod.json';
 
 // -----------------------------------------------------------------------------
 // Dynamic sitemap.xml
 //
 // Auto-discovers every static page under src/pages/ and emits a sitemap with
-// per-route priority/changefreq overrides. Lastmod is derived from the source
-// file's mtime, so sitemap entries move automatically when content is edited.
+// per-route priority/changefreq overrides. Lastmod is the last git commit date
+// of the page source (see scripts/gen-page-lastmod.mjs). Do not go back to file
+// mtimes: Vercel resets them on every build, which stamped every URL with the
+// deploy date and taught Google to ignore our lastmod.
 //
 // When a new page is added under src/pages/ (that isn't in `excludePaths`),
 // it is included in the sitemap on next build - no manual sitemap edits
@@ -159,9 +163,63 @@ function routeFromRel(rel: string): string {
   return r === 'index' ? '/' : '/' + r;
 }
 
-function resolveAbsPath(rel: string): string {
-  // src/pages/sitemap.xml.ts is the caller, so rel is relative to src/pages/.
-  return path.resolve(process.cwd(), 'src/pages', rel.replace(/^\.\//, ''));
+// In a shallow clone (Vercel) the boundary commit looks like it added every
+// file, so a git date that points at it is unknown, not "changed then".
+const shallowBoundary: Set<string> = (() => {
+  try {
+    return new Set(
+      fs.readFileSync(path.resolve(process.cwd(), '.git', 'shallow'), 'utf8').split('\n').filter(Boolean)
+    );
+  } catch {
+    return new Set<string>();
+  }
+})();
+
+// Style-only commits (class renames etc.) that should not bump lastmod.
+const ignoredRevs: Set<string> = (() => {
+  try {
+    return new Set(
+      fs
+        .readFileSync(path.resolve(process.cwd(), '.lastmod-ignore-revs'), 'utf8')
+        .split('\n')
+        .map((l) => l.replace(/#.*/, '').trim())
+        .filter(Boolean)
+    );
+  } catch {
+    return new Set<string>();
+  }
+})();
+
+const manifest = pageLastmod as Record<string, string>;
+
+function gitLastmod(repoRel: string): string | null {
+  try {
+    const out = execFileSync('git', ['log', '--format=%H %cs', '--', repoRel], {
+      cwd: process.cwd(),
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).toString();
+    for (const line of out.split('\n')) {
+      if (!line) continue;
+      const [hash, date] = line.split(' ');
+      if (shallowBoundary.has(hash)) return null; // older history not available here
+      if (!ignoredRevs.has(hash)) return date;
+    }
+  } catch {
+    // git not available
+  }
+  return null;
+}
+
+function sourceLastmod(rel: string): string {
+  const repoRel = 'src/pages/' + rel.replace(/^\.\//, '');
+  const fromGit = gitLastmod(repoRel);
+  const fromManifest = manifest[repoRel] ?? null;
+  // The manifest can lag behind the newest commits; git can be cut short by a
+  // shallow clone. The later of the two is the best answer.
+  if (fromGit && fromManifest) return fromGit > fromManifest ? fromGit : fromManifest;
+  if (fromGit || fromManifest) return (fromGit ?? fromManifest) as string;
+  // New, uncommitted page: today is accurate
+  return new Date().toISOString().split('T')[0];
 }
 
 function escapeXml(s: string): string {
@@ -202,13 +260,8 @@ export const GET: APIRoute = async () => {
         ? blogOverrides[route] ?? { priority: '0.75', changefreq: 'monthly' }
         : {});
 
-    // Determine lastmod from file mtime
-    let lastmod: string;
-    try {
-      lastmod = fs.statSync(resolveAbsPath(rel)).mtime.toISOString().split('T')[0];
-    } catch {
-      lastmod = new Date().toISOString().split('T')[0];
-    }
+    // Determine lastmod from git history (falls back to the committed manifest)
+    const lastmod = sourceLastmod(rel);
 
     entries.push({
       path: route,

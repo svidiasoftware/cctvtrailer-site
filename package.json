@@ -4,11 +4,12 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/validate-schema.mjs",
+    "prebuild": "node scripts/gen-page-lastmod.mjs && node scripts/validate-schema.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "validate:schema": "node scripts/validate-schema.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "lastmod": "node scripts/gen-page-lastmod.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.13",

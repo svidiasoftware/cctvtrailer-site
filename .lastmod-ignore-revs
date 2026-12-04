@@ -1,0 +1,6 @@
+# Commits that changed page files without changing their content (styling,
+# class renames, mechanical refactors). scripts/gen-page-lastmod.mjs and
+# src/pages/sitemap.xml.ts skip these when working out a page's <lastmod>.
+# One full commit hash per line; text after # is ignored.
+
+a005550cc2bc75c68861bc48533518fa5dcc5f3c # style(a11y): colour contrast class remap
