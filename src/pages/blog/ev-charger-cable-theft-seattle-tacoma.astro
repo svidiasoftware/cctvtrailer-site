@@ -1,0 +1,531 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import CTASection from '../../components/CTASection.astro';
+import Analytics from '../../components/Analytics.astro';
+import BreadcrumbSchema from '../../components/BreadcrumbSchema.astro';
+import LazyImage from '../../components/LazyImage.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import StatBox from '../../components/StatBox.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import SpeakableSchema from '../../components/SpeakableSchema.astro';
+import FAQSchema from '../../components/FAQSchema.astro';
+import AuthorBio from '../../components/AuthorBio.astro';
+
+const slug = 'ev-charger-cable-theft-seattle-tacoma';
+
+// Speakable sections for voice search
+const speakableSections = [
+  { cssSelector: ".quick-answer-content" },
+  { cssSelector: ".blog-content h2, .blog-content p" },
+  { cssSelector: ".stat-box" }
+];
+
+const faqs = [
+  {
+    question: "Why do thieves cut EV charging cables?",
+    answer: "For the copper. The thick cables on DC fast chargers carry the most of it, and they're too stiff to retract into the charger the way some slower cables do. GeekWire reported in 2024 that a cut cable brings a thief roughly $20 at a scrap yard. Federal CISA's 2026 alert adds the other reason: charging stations are often unlocked and unguarded in public areas with minimal surveillance."
+  },
+  {
+    question: "How much does it cost to replace a cut EV charger cable?",
+    answer: "Seattle City Light's figure, cited in CISA's 2026 alert, is about $2,500 on average to repair and install one DC fast-charger cable. Parts are only part of it. GeekWire reported in 2024 that it took City Light a few days to a week to schedule a repair technician and up to six months to get a replacement cable, and the charger can't earn anything while it waits."
+  },
+  {
+    question: "Is cutting an EV charger cable a felony in Washington?",
+    answer: "It can be. Washington has no charger-specific penalty, so cases usually fall under theft and malicious mischief. Malicious mischief is a class B felony when damage exceeds $5,000 or when tampering interrupts service from a public utility, and a class C felony above $750. In an August 2026 case at a Vancouver, Washington dealership, two men were booked on first-degree theft and first-degree malicious mischief."
+  },
+  {
+    question: "Can scrap yards in Washington buy EV charger cables?",
+    answer: "Not freely. Since July 23, 2023, components of electric vehicle supply equipment made available for commercial or public use have counted as commercial metal property under RCW 19.290. A scrap metal business can't buy commercial metal property unless the seller has a commercial account, proof of ownership or written authorization. The weak spot is that thieves often burn off the insulation and sell bare copper, which no longer looks like a charging cable."
+  },
+  {
+    question: "What should I do if a charging cable at my property is cut?",
+    answer: "Keep people away from the cut end, which CISA warns can be sharp or still live, and don't disturb the scene. Call police, then the charging network operator or station owner and the manufacturer. Record what you see, pull camera footage before your recorder overwrites it, and write down the times. Then look at what made the spot easy: dark corners, tall shrubs or chargers out of sight from the street."
+  },
+  {
+    question: "Do security cameras stop EV charger cable theft?",
+    answer: "Cameras alone rarely stop a crew that can be gone in under three minutes, but they help in three ways. Visible cameras with signs make a site less attractive, live alerts give someone a chance to call police during the theft, and recordings support police reports and insurance claims. Federal guidance for site hosts recommends cameras together with lighting, open sightlines and tamper-resistant hardware."
+  },
+  {
+    question: "Can a surveillance trailer cover chargers before they're switched on?",
+    answer: "Yes. A solar surveillance trailer doesn't need the site's power or network, so it can watch a new charging pad during construction and commissioning, when the chargers' own alarms and cameras may not be running yet. CCTV Trailer units carry four cameras, run on solar with a backup generator that starts automatically, and send motion alerts to your phone or computer. Call (253) 683-2288 to check availability and get a quote."
+  }
+];
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "EV Charger Cable Theft in Seattle and Tacoma: What Site Hosts Can Do About It",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "author": {
+    "@type": "Person",
+    "name": "Val Zakharov",
+    "jobTitle": "Founder & Owner",
+    "description": "Founder and owner of CCTV Trailer, in the Pacific Northwest mobile surveillance and security industry since 2009, covering construction jobsite, warehouse, parking lot, vacant property, and event-security deployments across Pierce, King, Snohomish, and Kitsap counties.",
+    "knowsAbout": ["Mobile CCTV Surveillance", "Vacant Property Security", "Off-Grid Solar Surveillance", "Washington Property Security Law", "Puget Sound Security Operations"],
+    "url": "https://www.cctvtrailer.com/about",
+    "sameAs": ["https://www.linkedin.com/in/val-zakharov-293374397"],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "CCTV Trailer",
+      "url": "https://www.cctvtrailer.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CCTV Trailer",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.cctvtrailer.com/images/cctv-trailer-logo.png"
+    }
+  },
+  "description": "A guide for businesses and property managers that host EV chargers in Seattle, Tacoma and the Puget Sound: why charging cables get cut for copper, what a cut cable costs, what Washington's scrap metal and malicious mischief laws do, what protects a charging site, and what to do after a theft.",
+  "image": [
+    "https://www.cctvtrailer.com/images/ev-cable-hero.webp",
+    "https://www.cctvtrailer.com/images/ev-cable-cut-cable.webp",
+    "https://www.cctvtrailer.com/images/ev-cable-dark-corner.webp",
+    "https://www.cctvtrailer.com/images/ev-cable-new-install.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://www.cctvtrailer.com/blog/${slug}`
+  },
+  "wordCount": 3950,
+  "about": [
+    { "@type": "Place", "name": "Seattle, Washington" },
+    { "@type": "Place", "name": "Tacoma, Washington" },
+    { "@type": "Legislation", "name": "RCW 19.290 - Scrap metal businesses", "legislationIdentifier": "RCW 19.290" }
+  ],
+  "keywords": [
+    "EV charger cable theft Seattle",
+    "EV charging cable cut copper theft",
+    "EV charger vandalism Tacoma",
+    "protect EV chargers from theft",
+    "EV charging station security site host",
+    "DC fast charger cable theft",
+    "Washington scrap metal law EV chargers",
+    "RCW 19.290 commercial metal property",
+    "EV charger security cameras",
+    "mobile surveillance trailer parking lot",
+    "what to do if EV charger cable is cut"
+  ]
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog' },
+  { name: 'EV Charger Cable Theft in Seattle and Tacoma', url: `/blog/${slug}` }
+];
+
+const relatedPages = [
+  {
+    title: "Copper Theft at Seattle and Tacoma Construction Sites",
+    href: "/blog/copper-theft-seattle-tacoma-construction-sites",
+    description: "Where else Puget Sound copper thieves are working, and what helps."
+  },
+  {
+    title: "Copper Wire Theft Prevention",
+    href: "/solutions/copper-wire-theft-prevention",
+    description: "Surveillance for sites with wire, pipe and cable worth stealing."
+  },
+  {
+    title: "Tacoma Retail Parking Lot Security",
+    href: "/tacoma-retail-parking-lot-security",
+    description: "Camera coverage for shopping center and store parking lots."
+  },
+  {
+    title: "Auto Dealer Lot Security",
+    href: "/blog/auto-dealer-lot-security-mobile-surveillance",
+    description: "Keeping vehicles and equipment on dealer lots under watch."
+  },
+  {
+    title: "Washington Security Camera Laws",
+    href: "/blog/washington-security-camera-laws-audio-license-plate-readers-2026",
+    description: "Audio recording, license plate readers and what's legal on your site."
+  },
+  {
+    title: "Solar Powered Surveillance",
+    href: "/solar-powered-surveillance",
+    description: "Camera trailers that run without site power or a network hookup."
+  }
+];
+---
+
+<Layout
+  title="EV Charger Cable Theft in Seattle & Tacoma: A Host's Guide"
+  description="EV charger cables keep getting cut for copper around Seattle and Tacoma. What it costs site hosts, what Washington law does, and what protects a charging site."
+  schema={schema}>
+
+  <Header currentPath="/blog" showEmergencyBar={true} />
+  <Analytics />
+  <BreadcrumbSchema items={breadcrumbs} />
+  <SpeakableSchema sections={speakableSections} />
+  <FAQSchema items={faqs} />
+
+  <article>
+    <!-- Hero Section -->
+    <section class="hero-section-blog relative py-20 px-6 text-white">
+      <div class="hero-overlay">
+        <LazyImage src="/images/ev-cable-hero.webp" alt="A solar-powered CCTV Trailer mobile surveillance unit parked on a landscaped island beside a row of four EV fast chargers in a Puget Sound shopping center parking lot at dusk in the rain, with one electric car charging at the far end"
+          class="w-full h-full object-cover" width="1920" height="1080" fetchPriority="high" loading="eager" />
+      </div>
+      <div class="absolute inset-0 z-[3] bg-gradient-to-r from-black/70 to-black/40"></div>
+      <div class="container mx-auto max-w-4xl relative z-10">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          EV Charger Cable Theft in Seattle and Tacoma: What Site Hosts Can Do About It
+        </h1>
+        <div class="flex items-center text-lg mb-8">
+          <time datetime="2026-12-04">December 4, 2026</time>
+          <span class="mx-4">&bull;</span>
+          <span>20 min read</span>
+        </div>
+        <p class="text-xl leading-relaxed">
+          Sometime between November 20 and 25, someone cut the charging cable off a home EV charger in an alley carport in West Seattle's Admiral neighborhood. The owners were away and found it when they got back, <a href="https://westseattleblog.com/2026/11/west-seattle-crime-watch-wire-theft-hits-home/" target="_blank" rel="noopener noreferrer" class="text-white underline hover:text-blue-200">West Seattle Blog reported on November 30</a>. In January, Seattle City Light's new public chargers at Alaska Junction were cut on the 26th, before the utility had even switched them on. City Light said those chargers came with security alarms and cameras. They hadn't been activated yet. Charging cables have been disappearing around the Puget Sound since at least 2022, and a 2026 federal alert used Seattle as its case study. If you host chargers at a shopping center, apartment complex, dealership, workplace or fleet yard, this guide covers why cables get cut, what a cut costs you, what Washington law does and doesn't do, and what actually protects a charging site.
+        </p>
+      </div>
+    </section>
+
+    <!-- Quick Answer Section -->
+    <QuickAnswer
+      question="Why are EV charging cables being cut in Seattle and Tacoma, and how can site hosts protect them?"
+      answer="Thieves cut charging cables, mostly the thick ones on DC fast chargers, for the copper inside. A cable brings roughly $20 at a scrap yard, while Seattle City Light puts the average cost to repair and install one fast-charger cable at about $2,500, and a replacement can take months to arrive. Since 2023, Washington law has treated public and commercial charger parts as commercial metal property, which limits who scrap yards may buy them from, but stripped copper is hard to trace. What helps most is visibility: good lighting, chargers in open view, low landscaping, tamper-resistant hardware, cable alarms and cameras with signs. Cover new chargers before they go live, and report every cut quickly."
+    />
+
+    <!-- Main Content -->
+    <section class="py-16">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <div class="blog-content prose prose-lg max-w-none">
+
+          <!-- Stats Section -->
+          <div class="mb-12">
+            <StatBox
+              layout="grid"
+              stats={[
+                {
+                  value: "8 of 13",
+                  label: "Seattle City Light DC fast-charging stations targeted by cable thieves, in a 2026 federal alert",
+                  icon: "🔌",
+                  highlight: true,
+                  source: {
+                    text: "CISA copper wire theft alert",
+                    url: "https://www.cisa.gov/sites/default/files/2026-05/CISA_Copper%20Wire%20Theft_Fact%20Sheet_508.pdf"
+                  }
+                },
+                {
+                  value: "$2,500",
+                  label: "Average cost to repair and install one Seattle City Light fast-charger cable",
+                  icon: "💸",
+                  highlight: true,
+                  source: {
+                    text: "CISA copper wire theft alert",
+                    url: "https://www.cisa.gov/sites/default/files/2026-05/CISA_Copper%20Wire%20Theft_Fact%20Sheet_508.pdf"
+                  }
+                },
+                {
+                  value: "90",
+                  label: "Charging incidents reported in Washington in a single year, per Electrify America (2024 reporting)",
+                  icon: "📍",
+                  highlight: false,
+                  source: {
+                    text: "FOX 13 Seattle",
+                    url: "https://www.fox13seattle.com/news/seattle-ev-chargers-copper-theft"
+                  }
+                },
+                {
+                  value: "330",
+                  label: "Washington EV stations USDOT identified as temporarily unavailable due to vandalism or mechanical issues (2025)",
+                  icon: "⚠️",
+                  highlight: false,
+                  source: {
+                    text: "Washington Senate bill report, SB 5746",
+                    url: "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/5746%20SBR%20TRAN%20TA%2025.htm"
+                  }
+                }
+              ]}
+            />
+          </div>
+
+          <div class="bg-blue-50 border-l-4 border-blue-500 p-6 my-8">
+            <p class="text-gray-800">
+              <strong>A note on the law:</strong> this guide explains Washington statutes and federal guidance in general terms. It isn't legal advice. Charging decisions in a theft case belong to police and prosecutors, and your charging network's contract may set its own rules for repairs and reporting.
+            </p>
+          </div>
+
+          <section>
+            <h2 class="text-3xl font-bold mb-6">1. Why thieves cut charging cables</h2>
+
+            <p>
+              The short answer is copper, and copper has been expensive. The U.S. Geological Survey's <a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">2026 copper summary</a> projected the COMEX price to average a record $4.80 a pound in 2025, 14% above 2024. A thief doesn't get anywhere near that for a charging cable, though. Fast-charger cables in Seattle were netting thieves roughly $20 each at a scrap yard, <a href="https://www.geekwire.com/2024/seattle-searching-for-solutions-to-charging-cable-thefts-while-meeting-ev-driver-demand/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">GeekWire reported in August 2024</a>. The trade is lopsided: the thief walks away with about $20, and the host is left with a repair bill in the thousands.
+            </p>
+            <br>
+
+            <p>
+              DC fast chargers take most of the hits. Their cables are thick and stiff, with more copper than a slower Level 2 cable, and they can't coil back into the cabinet. GeekWire noted that City Light's curbside Level 2 chargers use retractable cables, a design that doesn't work for the stiffer fast-charger cables that were "being stolen citywide." The federal Cybersecurity and Infrastructure Security Agency names the other half of the problem in its <a href="https://www.cisa.gov/sites/default/files/2026-05/CISA_Copper%20Wire%20Theft_Fact%20Sheet_508.pdf" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">2026 alert on copper theft from EV charging stations</a>: "Charging stations are often unlocked and unguarded in public areas with minimal surveillance, allowing easy access for thieves."
+            </p>
+            <br>
+
+            <p>
+              The theft itself is fast. The Associated Press described a crew at a Seattle station just before 2 a.m. on an April night in 2024 that was gone "in under two-and-a-half minutes," in a story <a href="https://www.fox13seattle.com/news/thefts-charging-cables-another-obstacle-appeal-electric-vehicles" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">republished by FOX 13</a>. Thieves often burn off the insulation and sell the bare strands, the AP noted. Crime Stoppers of Puget Sound's Jim Fuda told <a href="https://komonews.com/news/local/vehicle-charging-stations-targted-by-copper-thieves-electric-tesla-public-seattle-city-light-car-wire-strang-curbside-puget-sound-washington-truck-drive-cable-app-supply-chain" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">KOMO in 2023</a> that crews cut a charging cable into two- to six-foot lengths, haul it out, strip it and sell it to a fence. And it isn't only public chargers anymore. The Admiral cable taken in November came off a home charger in a carport, installed there because the house has no garage.
+            </p>
+
+            <!-- Supporting image: cut cable -->
+            <figure class="my-10">
+              <LazyImage src="/images/ev-cable-cut-cable.webp"
+                alt="Close-up of a public EV fast-charging cabinet at night in a rainy Western Washington parking lot, with its charging cable cut off near the base, the separate copper conductors exposed, and the connector holster above it empty"
+                class="w-full rounded-lg shadow-lg" width="1600" height="900" loading="lazy" />
+              <figcaption class="text-sm text-gray-600 mt-2 italic text-center">
+                What hosts find in the morning: a stub of cable and an empty holster. CISA warns that a cut end can be sharp, and a cable still attached to a working charger can be live.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section>
+            <h2 class="text-3xl font-bold mb-6 mt-12">2. What it has looked like around the Puget Sound</h2>
+
+            <p>
+              Seattle has the longest public record. A few dated markers, oldest first:
+            </p>
+            <br>
+
+            <ul class="list-disc pl-6 space-y-3">
+              <li><strong>Since March 2022:</strong> thieves took more than 80 cables from Seattle City Light's fast chargers, which then numbered 21 stations, by <a href="https://www.geekwire.com/2024/seattle-searching-for-solutions-to-charging-cable-thefts-while-meeting-ev-driver-demand/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">GeekWire's August 2024 count</a>. "With two chargers at each station, that means every cable has been stolen twice, on average." CISA's 2026 alert counts 8 of City Light's 13 DC fast-charging stations targeted. The two figures cover different station counts at different times.</li>
+              <li><strong>2024:</strong> In July, Electrify America <a href="https://www.fox13seattle.com/news/seattle-ev-chargers-copper-theft" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">told FOX 13</a> that 90 incidents had been reported in Washington in a single year, and that a Georgetown station had lost more than 50 cables over a couple of years. By mid-June that year, Seattle police had logged seven charging-cable thefts, matching all of 2023, according to the AP.</li>
+              <li><strong>November 2023 and March 2024, Sumner:</strong> Puget Sound Energy opened its first Pierce County charging station on March 7, 2024, at a site that cost more than $500,000 to build. The host business said the cables were first cut once construction finished in November, which delayed the ribbon-cutting, and all of them were gone again days after the opening, <a href="https://katu.com/news/local/sumner-electric-vehicle-station-metal-thieves-march-7-pierce-county-old-cannery-furniture-warehouse-puget-sound-energy-crime-police-department-community-construction-security-measures-businesses" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">KOMO reported</a>. The host said it would add cameras above the chargers and more lighting.</li>
+              <li><strong>April 2025:</strong> Electrify America sued three King County residents and dozens of alleged accomplices, accusing them of a coordinated operation to steal, damage and resell materials from its charging stations, and sought $500,000 under federal racketeering law, <a href="https://mynorthwest.com/crime-blotter/king-county-theft-ring-scrap/4078296" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">MyNorthwest reported</a>. These are allegations in a civil complaint.</li>
+              <li><strong>January 26, 2026, Alaska Junction:</strong> City Light's new on-street chargers were cut while the utility waited for final activation. "It is unfortunate that this occurred prior to activation as the new chargers are equipped with security enhancements designed to deter theft including security alarms and cameras," City Light spokesperson Jenn Strang told <a href="https://westseattleblog.com/2026/01/west-seattle-crime-watch-new-ev-chargers-cables-hit-before-activation-another-on-cam-package-theft/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">West Seattle Blog</a>.</li>
+              <li><strong>August 26, 2026, Vancouver, Washington:</strong> in the early morning, a security officer at a Lexus dealership reported a man with bolt cutters cutting charging cords while a second person gathered the cables. Police found seven cords cut apart, with replacement estimated at up to $17,000, and arrested both men near the dealership, <a href="https://www.kptv.com/2026/10/01/suspects-accused-cutting-ev-charging-cords-vancouver-lexus-steal-copper-wire/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">KPTV reported</a>. It's outside the Puget Sound, but it's the most recent Washington case we could confirm at a business.</li>
+              <li><strong>November 2026, Admiral:</strong> the home charger cable described at the top of this guide.</li>
+            </ul>
+            <br>
+
+            <p>
+              We couldn't find a published report of charger cable theft inside Tacoma city limits in 2025 or 2026. Sumner is the closest confirmed case we found in Pierce County. Not every cut makes the news, and the same copper that draws thieves to Seattle chargers draws them to <a href="/blog/copper-theft-seattle-tacoma-construction-sites" class="text-blue-600 hover:underline">jobsites, streetlights and utility lines across Tacoma</a>.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-3xl font-bold mb-6 mt-12">3. What one cut cable costs the host</h2>
+
+            <p>
+              The repair bill is the easy part to count. CISA puts the average cost to repair and install a single City Light fast-charger cable at roughly $2,500, and City Light gave <a href="https://komonews.com/news/local/vehicle-charging-stations-targted-by-copper-thieves-electric-tesla-public-seattle-city-light-car-wire-strang-curbside-puget-sound-washington-truck-drive-cable-app-supply-chain" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">KOMO</a> a similar split in 2023: about $2,000 for the cable plus about $500 to install it. Those are one utility's numbers for its own fast chargers. Level 2 cables carry less copper, and other networks price their hardware differently.
+            </p>
+            <br>
+
+            <p>
+              The bigger cost is time out of service. GeekWire reported in 2024 that for City Light, "it takes a few days to a week to schedule a repair technician and up to six months to get a replacement cable." A charger without a cable earns nothing for the host, and drivers who find it dead may not come back. CISA's alert says the Seattle thefts created "charging deserts," stretches of the city where drivers had nowhere to charge. The scale shows up in state paperwork too. A February 2025 <a href="https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/5746%20SBR%20TRAN%20TA%2025.htm" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Senate bill report</a> notes that USDOT had identified 330 program-eligible Washington stations as temporarily unavailable "due to vandalism or mechanical issues," and that WSDOT was awarded $10.1 million in federal funds to repair or replace broken chargers. The report doesn't split vandalism from mechanical failure.
+            </p>
+            <br>
+
+            <p>
+              If your chargers were built with federal highway money, such as the NEVI program, federal rules require each charging port to average more than 97% uptime a year. <a href="https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-680/section-680.116" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">23 CFR 680.116</a> lets operators exclude outages caused by vandalism, as long as they can show the port would otherwise have worked. That protects the compliance number. Drivers still can't charge.
+            </p>
+            <br>
+
+            <p>
+              There's also a safety cost. CISA warns that exposed copper in a cut cable "may have sharp edges," and that damaged cables "may also be attached to functioning charging stations with live electric currents." A cut charger in a busy lot is a hazard for whoever walks up to it next, and that includes your customers.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-3xl font-bold mb-6 mt-12">4. What Washington law does, and where it falls short</h2>
+
+            <p>
+              Washington has tightened its scrap rules for chargers. <a href="https://app.leg.wa.gov/billsummary?BillNumber=5542&Year=2023" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Senate Bill 5542</a>, effective July 23, 2023, added "components of electric vehicle supply equipment made available for commercial or public use" to the definition of commercial metal property in <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=19.290.010" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">RCW 19.290.010</a>. Under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=19.290.030" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">RCW 19.290.030</a>, a scrap metal business can't buy commercial metal property unless the seller has a commercial account with the business, can prove ownership in writing, or has written authorization to sell for a commercial enterprise. Scrap businesses also have to report metal they have good cause to believe is stolen, and hold it for up to ten business days when police direct them to.
+            </p>
+            <br>
+
+            <p>
+              The gap is that a cable stops looking like a cable once it's stripped. The AP noted that thieves often burn off the insulation and sell the strands, and bare copper from a charger looks like bare copper from anywhere else.
+            </p>
+            <br>
+
+            <p>
+              On the criminal side, there's no charger-specific penalty, so cases fall under the general theft and malicious mischief statutes. Under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=9A.48.070" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">RCW 9A.48.070</a>, malicious mischief in the first degree, a class B felony, covers damage over $5,000 and also tampering that interrupts service from "a public utility or mode of public transportation, power, or communication." Second degree, a class C felony, starts at damage over $750 under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=9A.48.080" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">RCW 9A.48.080</a>. A single fast-charger cable at City Light's $2,500 average clears the second threshold. Several cables at once can clear the first. In the Vancouver case, both men were booked into the Clark County Jail facing charges of first-degree theft and first-degree malicious mischief.
+            </p>
+            <br>
+
+            <p>
+              Efforts to go further stalled. <a href="https://app.leg.wa.gov/billsummary?BillNumber=5746&Year=2025" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Senate Bill 5746</a>, which would have created an advisory committee on EV charger property crime with a seat for charging site hosts, passed the Senate 49-0 in 2025, then went to the Senate Rules Committee's "X file" in February 2026 and didn't become law. A House bill that proposed charger-specific penalties by damage amount, HB 2005, never left committee. If you're thinking about cameras that record audio or read license plates at your chargers, read our <a href="/blog/washington-security-camera-laws-audio-license-plate-readers-2026" class="text-blue-600 hover:underline">guide to Washington security camera laws</a> first. Both have legal limits in this state.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-3xl font-bold mb-6 mt-12">5. What protects a charging site</h2>
+
+            <p>
+              The best single reference for hosts is a June 2024 help sheet from the federal Joint Office of Energy and Transportation, <a href="https://www.osti.gov/servlets/purl/2376840" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">"Physical Safety and Security at Electric Vehicle Charging Stations."</a> It's blunt about who pays: "The cost and maintenance of safety and security design elements are typically the responsibility of the site host." Its main recommendations, in our words:
+            </p>
+            <br>
+
+            <ul class="list-disc pl-6 space-y-3">
+              <li><strong>Light the chargers.</strong> Add lighting if the area isn't well lit. The sheet suggests pedestrian-scale LED fixtures.</li>
+              <li><strong>Put them where people can see them.</strong> Locate chargers in areas with high pedestrian or vehicle traffic and open lines of sight. "Avoid placing EV charging stations behind a building or in a location without high visibility."</li>
+              <li><strong>Keep landscaping low.</strong> Shrubs near the chargers should stay at 2 feet or less, and vegetation trimming belongs in the maintenance plan.</li>
+              <li><strong>Use tamper-resistant hardware.</strong> Tamper-resistant screws and anti-vandalism hardware make the cabinet harder to open.</li>
+              <li><strong>Add cameras, and say so.</strong> Cameras "help drivers feel safe and monitor equipment for vandalism," and the sheet says they work better with signs telling people the area is under surveillance.</li>
+            </ul>
+            <br>
+
+            <p>
+              The equipment itself is changing too. In 2024 City Light was upgrading some older fast-charging sites to a model with 40% of the cable encased in metal, and GeekWire reported that the utility's capital projects coordinator didn't expect that to resolve the problem "because the bulk of the cable is still exposed." The new Alaska Junction chargers came with alarms and cameras built in. CISA's alert mentions cables that release dye when tampered with, which can help investigators trace copper sold to scrap yards. Electrify America has installed lighting and cameras to deter thieves, according to FOX 13, and the Sumner host planned to put cameras right above its chargers.
+            </p>
+            <br>
+
+            <p>
+              People on site still matter. In the Vancouver case, the arrests started with a security officer who saw the cutting and reported it while the men were still there.
+            </p>
+
+            <!-- Supporting image: dark corner -->
+            <figure class="my-10">
+              <LazyImage src="/images/ev-cable-dark-corner.webp"
+                alt="Two EV fast-charging cabinets against a blank concrete wall behind a shopping center on a rainy night, lit by a single dim pole light, next to a wooden dumpster enclosure and overgrown shrubs, with one cabinet's cable cut off"
+                class="w-full rounded-lg shadow-lg" width="1600" height="900" loading="lazy" />
+              <figcaption class="text-sm text-gray-600 mt-2 italic text-center">
+                The layout federal guidance warns against: chargers behind the building, one dim light, tall shrubs and no view from the street or the storefronts.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section>
+            <h2 class="text-3xl font-bold mb-6 mt-12">6. The gap most plans miss: before the chargers go live</h2>
+
+            <p>
+              Look at when the Puget Sound hits happened. Alaska Junction was cut while City Light waited to activate chargers that came with their own alarms and cameras. The Sumner station lost its cables right after construction finished, months before it opened, and again in its first days of service. A new charging pad can spend weeks as a construction site full of new copper, sometimes before the site's lights, network or building cameras cover it. The same thing happens after a theft, when a damaged charger can sit for months waiting on a replacement cable.
+            </p>
+            <br>
+
+            <p>
+              That's the window a mobile camera trailer covers well, because it brings its own power and connection. CCTV Trailer units run on solar with a backup generator that starts on its own when battery voltage drops. They carry four cameras, one fixed fisheye for the overview and three PTZ cameras with 25x optical zoom and infrared for night, and they connect over cellular, so nothing on the charging pad needs to be energized. Motion alerts go to the phone or computer of whoever you choose, and the trailer keeps two weeks of motion-only recording by default. Professional delivery and setup are available. When the chargers' own systems are live and the lighting is in, the trailer can move to the next site.
+            </p>
+
+            <!-- Supporting image: new install covered by trailer -->
+            <figure class="my-10">
+              <LazyImage src="/images/ev-cable-new-install.webp"
+                alt="A CCTV Trailer solar surveillance unit parked beside a row of four newly installed EV fast chargers that are fenced off with temporary construction fencing and traffic cones in a Western Washington grocery store parking lot on an overcast winter afternoon"
+                class="w-full rounded-lg shadow-lg" width="1600" height="900" loading="lazy" />
+              <figcaption class="text-sm text-gray-600 mt-2 italic text-center">
+                Between installation and activation, new chargers can have copper on site and none of their own protection running yet. A trailer doesn't need the site's power or network.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section>
+            <h2 class="text-3xl font-bold mb-6 mt-12">7. Where cameras help, and where they don't</h2>
+
+            <p>
+              Be realistic about what a camera does at a charging site. A crew that can finish in under three minutes will often be gone before anyone arrives, even with a live alert. Cameras make a site look watched. With live alerts, someone gets a chance to call police while the theft is still happening, and the recording gives police, the network operator and your insurer something to work with. They work best with the basics from section 5. A camera in a dark corner records a dark corner.
+            </p>
+            <br>
+
+            <p>
+              Decide before the first alert who gets it at 2 a.m. and what they do with it. CCTV Trailer units are self-monitored, which means alerts go to you or your team, not to a staffed monitoring center. For some hosts that's the property manager's phone, for others a night supervisor or the security company that already patrols the property.
+            </p>
+
+            <div class="my-12">
+              <ComparisonTable
+                title="Ways to Cover a Charging Site"
+                description="What each option needs, and when it fits"
+                headers={["Works before chargers are live", "Needs site power and network", "Best fit"]}
+                rows={[
+                  {
+                    feature: "Alarms and cameras built into the chargers",
+                    values: ["Not always: Alaska Junction was hit before activation", "Yes, the charger's own", "Chargers in service, as a first layer"]
+                  },
+                  {
+                    feature: "Fixed cameras on the building",
+                    values: ["Yes, if they already see the charging pad", "Yes", "Chargers close to a building you control"]
+                  },
+                  {
+                    feature: "Mobile solar camera trailer",
+                    values: [{ text: "Yes", highlight: true }, { text: "No, solar with generator backup and cellular", highlight: true }, "New installs, repair gaps and lots that keep getting hit"]
+                  },
+                  {
+                    feature: "Security patrols or a guard",
+                    values: ["Yes", "No", "High-value sites, ideally alongside cameras"]
+                  },
+                  {
+                    feature: "Lighting, open sightlines and low landscaping",
+                    values: ["Yes, once lights are wired", "Power for the lights", "Every charging site"]
+                  }
+                ]}
+              />
+            </div>
+          </section>
+
+          <section>
+            <h2 class="text-3xl font-bold mb-6 mt-12">8. What to do when a cable gets cut</h2>
+
+            <p>
+              CISA's alert includes a short checklist for damaged chargers. Here it is adapted for a site host, in order:
+            </p>
+            <br>
+
+            <ol class="list-decimal pl-6 space-y-3">
+              <li><strong>Keep people away from the cut end.</strong> It can be sharp, and if the charger is still powered the cable may be live. If you know where the charger's emergency stop or disconnect is, use it.</li>
+              <li><strong>Call police.</strong> Use 911 if the theft is happening now. Otherwise file a report through the local non-emergency line or online, and keep the report number.</li>
+              <li><strong>Record evidence without disturbing the scene.</strong> Take photos of the cabinet, the cut end and anything left behind.</li>
+              <li><strong>Notify the charging station owner or network operator and the manufacturer,</strong> as CISA lists them. Your contract may require it, and they'll need to arrange the repair.</li>
+              <li><strong>Save the video.</strong> Export clips from any camera that covers the chargers before the recorder overwrites them, and note the exact times.</li>
+              <li><strong>Fix what made it easy.</strong> Walk the site at night. Look for dark spots, tall shrubs, chargers out of sight from the street and gaps in camera coverage.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2 class="text-3xl font-bold mb-6 mt-12">Frequently Asked Questions</h2>
+            <div class="space-y-6">
+              {faqs.map((faq) => (
+                <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                  <h3 class="text-xl font-semibold mb-3">{faq.question}</h3>
+                  <p class="text-gray-700 leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2 class="text-3xl font-bold mb-6 mt-12">Treat a Charging Pad Like a Copper Stockpile</h2>
+
+            <p>
+              A row of fast chargers is a pile of copper in a parking lot, usually lit for drivers rather than for security, and usually busiest in daylight. Plan for it the way a contractor plans for a stack of wire on a jobsite. Put the chargers where people can see them, light them and keep the shrubs down. Know who gets the alert and what they do with it. Give the weeks before activation and the months waiting on a repair the same protection as the day the chargers open.
+            </p>
+            <br>
+
+            <p>
+              Hosting chargers in Tacoma, Seattle or elsewhere around the Puget Sound? <a href="/contact" class="text-blue-600 hover:underline font-semibold">Request a surveillance trailer quote</a> or call us at <a href="tel:2536832288" class="text-blue-600 hover:underline font-semibold">(253) 683-2288</a>. We can walk the lot with you and work out where a trailer would see the chargers, the lane in and the lane out. We cover <a href="/tacoma-security-trailer" class="text-blue-600 hover:underline">Tacoma</a>, <a href="/seattle-surveillance-rental" class="text-blue-600 hover:underline">Seattle</a> and the rest of the region.
+            </p>
+          </section>
+
+          <!-- About Section -->
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-8 mt-12">
+            <h3 class="text-xl font-bold mb-4">About CCTV Trailer</h3>
+            <p class="text-gray-700 mb-4">
+              CCTV Trailer provides mobile surveillance across the Puget Sound region from Tacoma, with same-day delivery available throughout Pierce, King, Snohomish, and Kitsap counties (call (253) 683-2288 to check availability). Our solar-powered trailers carry 4 cameras (1 fixed fisheye + 3 PTZ with 25x optical zoom and IR) with AI-powered alerts for 24/7 self-monitoring, remote viewing on your mobile devices or computer, and 4G/5G connectivity with automatic failover. Optional PA two-way audio, license plate reading, radar, and LED floodlights get added site by site, only where they fit.
+            </p>
+            <p class="text-gray-700">
+              We work with developers, property managers, general contractors and public agencies that need coverage without the cost and timeline of permanent camera installations. <a href="/about" class="text-blue-600 hover:underline">Learn more about our team and technology</a>.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <CTASection
+      title="Hosting EV Chargers in Tacoma, Seattle or the Puget Sound?"
+      description="Ask about a solar surveillance trailer for a new charging site, a charger waiting on repairs, or a lot that keeps getting hit. It runs on its own solar power and backup generator, connects over cellular, and sends motion alerts to your phone or computer. Same-day delivery available across Pierce, King, Snohomish, and Kitsap counties - call to check availability."
+      features={["✓ No Site Power Needed", "✓ Backup Generator Included"]}
+    />
+
+    <!-- Related Pages -->
+    <RelatedPages pages={relatedPages} />
+
+  <AuthorBio />
+
+  </article>
+
+  <Footer />
+</Layout>
