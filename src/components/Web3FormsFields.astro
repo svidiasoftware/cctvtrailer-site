@@ -1,0 +1,17 @@
+---
+// Hidden fields every lead form needs to deliver through Web3Forms.
+// Use inside a <form action="https://api.web3forms.com/submit" method="POST">.
+// The CSP form-action directive in vercel.json must allow https://api.web3forms.com,
+// otherwise the browser silently blocks the submission.
+export interface Props {
+  subject?: string;
+}
+
+const { subject = 'New Contact Form Submission - CCTV Trailer' } = Astro.props;
+---
+
+<input type="hidden" name="access_key" value="99665c86-0758-4373-a387-bd42f36f9989">
+<input type="hidden" name="subject" value={subject}>
+<input type="hidden" name="from_name" value="CCTV Trailer Website">
+<input type="hidden" name="redirect" value="https://www.cctvtrailer.com/contact-success">
+<input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">

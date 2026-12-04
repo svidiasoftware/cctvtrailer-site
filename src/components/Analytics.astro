@@ -69,8 +69,9 @@
         });
       });
 
-      // Track form submissions
-      const forms = document.querySelectorAll('form');
+      // Track lead form submissions only. Calculator forms (ROI, TCO, cost)
+      // also fire `submit`, and counting them inflated the form_submit key event.
+      const forms = document.querySelectorAll('form[action*="web3forms.com"]');
       log(`Found ${forms.length} forms`);
       
       forms.forEach(form => {

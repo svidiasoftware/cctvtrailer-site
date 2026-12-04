@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import Analytics from '../components/Analytics.astro';
+import Web3FormsFields from '../components/Web3FormsFields.astro';
 import ServiceSchema from '../components/ServiceSchema.astro';
 import BreadcrumbSchema from '../components/BreadcrumbSchema.astro';
 import QuickAnswer from '../components/QuickAnswer.astro';
@@ -472,7 +473,8 @@ const relatedPages = [
     <section id="fife-quote" class="py-16 bg-gray-50">
       <div class="container mx-auto px-4 max-w-2xl">
         <h2 class="text-3xl font-bold text-center mb-8">Get Your Fife Security Quote - Protect Your Assets Today!</h2>
-        <form id="fife-quote-form" class="bg-white rounded-lg p-8 shadow-lg">
+        <form id="fife-quote-form" action="https://api.web3forms.com/submit" method="POST" class="bg-white rounded-lg p-8 shadow-lg">
+          <Web3FormsFields subject="New Quote Request - Fife page" />
           <div class="grid gap-6">
             <div>
               <label for="fife-name" class="block mb-2 font-semibold">Name *</label>

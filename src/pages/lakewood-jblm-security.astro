@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import Analytics from '../components/Analytics.astro';
+import Web3FormsFields from '../components/Web3FormsFields.astro';
 import ServiceSchema from '../components/ServiceSchema.astro';
 import BreadcrumbSchema from '../components/BreadcrumbSchema.astro';
 import StatBox from '../components/StatBox.astro';
@@ -345,7 +346,8 @@ const relatedPages = [
     <section id="lakewood-quote" class="py-16 bg-white">
       <div class="container mx-auto px-4 max-w-2xl">
         <h2 class="text-3xl font-bold text-center mb-8">Get Your Lakewood Security Quote</h2>
-        <form id="lakewood-quote-form" class="bg-gray-50 rounded-lg p-8 shadow-lg">
+        <form id="lakewood-quote-form" action="https://api.web3forms.com/submit" method="POST" class="bg-gray-50 rounded-lg p-8 shadow-lg">
+          <Web3FormsFields subject="New Quote Request - Lakewood page" />
           <div class="grid gap-6">
             <div>
               <label for="lakewood-name" class="block mb-2 font-semibold">Name *</label>
