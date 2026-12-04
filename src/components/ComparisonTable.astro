@@ -66,7 +66,7 @@ const comparisonSchema = schema ? {
               const isHighlighted = typeof value !== 'string' && value.highlight;
               const text = typeof value === 'string' ? value : value.text;
               return (
-                <td class={`px-6 py-4 text-center ${isHighlighted ? 'font-semibold text-green-600' : 'text-gray-700'}`}>
+                <td class={`px-6 py-4 text-center ${isHighlighted ? 'font-semibold text-green-700' : 'text-gray-700'}`}>
                   {isHighlighted && <span class="inline-block mr-1">✓</span>}
                   {text}
                 </td>
@@ -90,7 +90,7 @@ const comparisonSchema = schema ? {
           return (
             <div class="flex justify-between py-2 border-b border-gray-200 last:border-0">
               <span class="font-medium text-gray-700">{row.feature}:</span>
-              <span class={isHighlighted ? 'font-semibold text-green-600' : 'text-gray-900'}>
+              <span class={isHighlighted ? 'font-semibold text-green-700' : 'text-gray-900'}>
                 {isHighlighted && <span class="inline-block mr-1">✓</span>}
                 {text}
               </span>

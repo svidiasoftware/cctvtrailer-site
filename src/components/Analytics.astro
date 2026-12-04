@@ -118,7 +118,7 @@
       });
 
     // Track CTA button clicks
-    const ctaButtons = document.querySelectorAll('.bg-blue-600, .bg-green-600, .bg-blue-700');
+    const ctaButtons = document.querySelectorAll('a.bg-blue-600, a.bg-blue-700, a.bg-green-700, a.bg-orange-700, button.bg-blue-600, button.bg-blue-700, button.bg-green-700, button.bg-orange-700');
     ctaButtons.forEach(button => {
       button.addEventListener('click', () => {
         const buttonText = button.textContent || button.innerText;

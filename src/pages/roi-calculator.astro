@@ -78,7 +78,7 @@ const breadcrumbItems = [
             <strong>Estimate your return on investment</strong> and see how much mobile surveillance could save you
           </p>
           <div class="hero-buttons">
-            <a href="#calculator" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg inline-block">
+            <a href="#calculator" class="bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-8 rounded-lg inline-block">
               Start Calculation
             </a>
             <a href="tel:2536832288" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg inline-block">
@@ -330,7 +330,7 @@ const breadcrumbItems = [
               <!-- Calculate Button -->
               <div class="text-center">
                 <button type="button" id="calculate-btn"
-                  class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-12 rounded-lg text-lg shadow-lg transition-all hover:shadow-xl">
+                  class="bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-12 rounded-lg text-lg shadow-lg transition-all hover:shadow-xl">
                   Calculate ROI
                 </button>
               </div>
@@ -345,7 +345,7 @@ const breadcrumbItems = [
               <!-- Key Metrics -->
               <div class="grid md:grid-cols-3 gap-6 mb-8">
                 <div class="bg-white rounded-lg p-6 text-center shadow-md">
-                  <div class="text-3xl font-bold text-green-600" id="roi-percentage">0%</div>
+                  <div class="text-3xl font-bold text-green-700" id="roi-percentage">0%</div>
                   <div class="text-gray-600 mt-2">Estimated Annual ROI</div>
                 </div>
                 <div class="bg-white rounded-lg p-6 text-center shadow-md">
@@ -376,15 +376,15 @@ const breadcrumbItems = [
                   </div>
                   <div class="flex justify-between items-center py-2 border-b">
                     <span class="text-gray-700">Insurance Premium Reduction:</span>
-                    <span class="font-semibold text-green-600" id="insurance-savings">$0</span>
+                    <span class="font-semibold text-green-700" id="insurance-savings">$0</span>
                   </div>
                   <div class="flex justify-between items-center py-2 border-b">
                     <span class="text-gray-700">Theft Prevention Savings:</span>
-                    <span class="font-semibold text-green-600" id="theft-prevention-savings">$0</span>
+                    <span class="font-semibold text-green-700" id="theft-prevention-savings">$0</span>
                   </div>
                   <div class="flex justify-between items-center py-3 bg-green-50 px-3 rounded">
                     <span class="text-gray-900 font-semibold">Total Annual Savings:</span>
-                    <span class="font-bold text-xl text-green-600" id="total-annual-savings">$0</span>
+                    <span class="font-bold text-xl text-green-700" id="total-annual-savings">$0</span>
                   </div>
                 </div>
               </div>
@@ -561,16 +561,16 @@ const breadcrumbItems = [
         let recHTML = '<ul class="space-y-2">';
 
         if (totalAtRisk > 1000000) {
-          recHTML += '<li class="flex items-start"><span class="text-green-600 mr-2">✓</span> Multiple trailer units recommended for full site coverage</li>';
+          recHTML += '<li class="flex items-start"><span class="text-green-700 mr-2">✓</span> Multiple trailer units recommended for full site coverage</li>';
         }
         if (locationRisk === 'high' || locationRisk === 'remote') {
-          recHTML += '<li class="flex items-start"><span class="text-green-600 mr-2">✓</span> 24/7 self-monitoring with real-time alerts to your phone</li>';
+          recHTML += '<li class="flex items-start"><span class="text-green-700 mr-2">✓</span> 24/7 self-monitoring with real-time alerts to your phone</li>';
         }
         if (materialValue > 200000) {
-          recHTML += '<li class="flex items-start"><span class="text-green-600 mr-2">✓</span> PTZ cameras with 25x optical zoom and IR night vision covering copper and material storage</li>';
+          recHTML += '<li class="flex items-start"><span class="text-green-700 mr-2">✓</span> PTZ cameras with 25x optical zoom and IR night vision covering copper and material storage</li>';
         }
-        recHTML += '<li class="flex items-start"><span class="text-green-600 mr-2">✓</span> Solar-powered units for continuous operation</li>';
-        recHTML += '<li class="flex items-start"><span class="text-green-600 mr-2">✓</span> Insurance documentation package for premium reduction</li>';
+        recHTML += '<li class="flex items-start"><span class="text-green-700 mr-2">✓</span> Solar-powered units for continuous operation</li>';
+        recHTML += '<li class="flex items-start"><span class="text-green-700 mr-2">✓</span> Insurance documentation package for premium reduction</li>';
         recHTML += '</ul>';
 
         recommendations.innerHTML = recHTML;

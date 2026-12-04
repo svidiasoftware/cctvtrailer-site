@@ -75,7 +75,7 @@ const schemaScript = claimSchemas.length > 0 ?
           </div>
           <div class="text-sm text-gray-600">{stat.label}</div>
           {stat.source && (
-            <div class="mt-2 text-xs text-gray-500">
+            <div class="mt-2 text-xs text-gray-600">
               {stat.source.url ? (
                 <a href={stat.source.url} target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-600">
                   {stat.source.text}
@@ -136,7 +136,7 @@ const schemaScript = claimSchemas.length > 0 ?
               {stat.label}
             </div>
             {stat.source && (
-              <div class="mt-1 text-xs text-gray-500">
+              <div class="mt-1 text-xs text-gray-600">
                 {stat.source.url ? (
                   <a href={stat.source.url} target="_blank" rel="noopener noreferrer" class="underline hover:text-yellow-400">
                     †
@@ -154,7 +154,7 @@ const schemaScript = claimSchemas.length > 0 ?
 
   {/* Source citations if any */}
   {stats.some(stat => stat.source) && (
-    <div class="mt-4 text-xs text-gray-500 text-center">
+    <div class="mt-4 text-xs text-gray-600 text-center">
       {stats.filter(stat => stat.source).map((stat, index) => (
         <div key={index}>
           {stat.source?.url ? (

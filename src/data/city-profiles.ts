@@ -187,7 +187,7 @@ const kentProfile: CityProfile = {
     crimeSectionBg: 'bg-purple-50',
     eyebrowBadge: 'bg-purple-700 text-purple-100',
     primaryCtaButton: 'bg-white text-purple-900 hover:bg-gray-100',
-    secondaryCtaButton: 'bg-green-500 hover:bg-green-600 text-white',
+    secondaryCtaButton: 'bg-green-700 hover:bg-green-800 text-white',
     submitButton: 'bg-purple-600 hover:bg-purple-700',
     inlineLink: 'text-purple-700 underline hover:text-purple-900',
   },
