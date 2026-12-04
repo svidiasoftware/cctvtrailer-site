@@ -159,10 +159,10 @@ const schemaScript = claimSchemas.length > 0 ?
         <div key={index}>
           {stat.source?.url ? (
             <>
-              * {stat.value} {stat.label}: <a href={stat.source.url} target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-600">{stat.source.text}</a>
+              {`* ${stat.value} ${stat.label}: `}<a href={stat.source.url} target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-600">{stat.source.text}</a>
             </>
           ) : (
-            <>* {stat.value} {stat.label}: {stat.source?.text}</>
+            <>{`* ${stat.value} ${stat.label}: ${stat.source?.text}`}</>
           )}
         </div>
       ))}
