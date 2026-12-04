@@ -65,6 +65,11 @@
       "source": "/resources-downloads",
       "destination": "/blog",
       "statusCode": 301
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/about",
+      "statusCode": 301
     }
   ],
   "headers": [

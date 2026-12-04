@@ -68,7 +68,6 @@ const overrides: Record<string, Override> = {
   '/solutions/copper-wire-theft-prevention': { priority: '0.8', changefreq: 'monthly' },
 
   // Conversion-priority pages
-  '/case-studies': { priority: '0.85', changefreq: 'monthly' },
   '/construction-security': { priority: '0.85', changefreq: 'monthly' },
   '/event-security': { priority: '0.85', changefreq: 'monthly' },
   '/emergency-surveillance': { priority: '0.85', changefreq: 'monthly' },
